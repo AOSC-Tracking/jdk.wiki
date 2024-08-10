@@ -14,7 +14,7 @@
 - 从上游拉取对应tag并创建对应分支`aosc/VER`
 - 拉取 [loongson/jdk](https://github.com/loongson/jdk) `loongarch-port` 分支中，下一个版本的合并提交的第一父提交并squash合并
   对于非LTS版本：
-  ```
+  ```sh
   git fetch git@github.com:loongson/jdk.git loongarch-port # 拉取移植上游
   git merge-base FETCH_HEAD HEAD # 查找合并点
   git log FETCH_HEAD --merges | grep -C20 86f9b3f52a06 # 查找合并提交
@@ -29,3 +29,31 @@
 - 对于LTS版本，可查看 Alpine 的 patches （`https://git.alpinelinux.org/aports/tree/community/openjdkXX`）
   请在patch前添加 `FROM ALPINE: ` 前缀并在消息中使用 `Link: ` tag 标记来源。
 - 更新 default branch
+
+## 自举
+### AOSC OS
+优先使用。
+
+- 将前一版本 OpenJDK 添加到 `defines.stage2` 的 `BUILDDEP`
+- 将 `build.stage2` 中的 `JDKBOOTDIR` 设置为该 OpenJDK 的目录
+  ```sh
+  JDKBOOTDIR="/usr/lib/java"
+  ```
+
+### 外部JDK
+- 修改 `build.stage2` 中的架构映射，并同步更改到 `build`
+
+外源JDK目前来源有：
+- Temurin (Adoptium): `https://github.com/adoptium/temurinXX-binaries/releases/`
+  `BOOTSTRAP_ADOPTIUM`（JDK 版本），`ADOPTIUM_ARCH`（架构映射）
+- LoongArchLinux: <https://loongarchlinux.org/packages>
+  `BOOTSTRAP_LOONGARCH64_SUF`（包名后缀），`BOOTSTRAP_LOONGARCH64`（该包的JDK大版本），`LOONGARCH64_BOOT`（LoongArch架构标识）
+- Debian: <https://packages.debian.org/sid/java/>
+  `BOOTSTRAP_DEBIAN`（Debian 版本，如 `sid`），`DEBIAN_ARCH`（架构映射）
+- Alpine: <https://pkgs.alpinelinux.org/packages>
+  `BOOTSTRAP_ALPINE`（Alpine 版本，如 `edge`），`ALPINE_ARCH`（架构映射）
+  对于 Alpine 的 JDK，需要添加 `musl` 作为构建依赖
+  ```sh
+  # needed for bootstraping from Alpine OpenJDK
+  BUILDDEP__RISCV64="${BUILDDEP} musl"
+  ```
