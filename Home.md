@@ -7,7 +7,8 @@
 - `https://salsa.debian.org/openjdk-team/openjdk/tree/openjdk-XX`
 - `https://git.alpinelinux.org/aports/tree/community/openjdkXX`
 - `https://github.com/AOSC-Tracking/jdk/tree/aosc/XX/XXXX`
-- 记得更新 default branch
+- update default branch
+- <https://wiki.openjdk.org/display/JDKUpdates>
 
 ### Too Short; Don't Read
 - 从上游拉取对应tag并创建对应分支`aosc/VER`
