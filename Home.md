@@ -3,9 +3,9 @@
 - `https://github.com/openjdk/jdk`
 - `https://github.com/openjdk/jdkXXu`
 - `https://github.com/loongson/jdk`
-- `https://github.com/loongson/jdkXXu`
+- `https://github.com/loongson/jdkXXu` (LTS Only)
 - `https://salsa.debian.org/openjdk-team/openjdk/tree/openjdk-XX`
-- `https://git.alpinelinux.org/aports/tree/community/openjdkXX`
+- `https://git.alpinelinux.org/aports/tree/community/openjdkXX` (LTS Only)
 - `https://github.com/AOSC-Tracking/jdk/tree/aosc/XX/XXXX`
 - update default branch
 - <https://wiki.openjdk.org/display/JDKUpdates>
