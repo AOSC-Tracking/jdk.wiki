@@ -1,5 +1,5 @@
 ## 更新
-### Too Loooooong; Don't Read
+### TL;DR
 - `https://github.com/openjdk/jdk`
 - `https://github.com/openjdk/jdkXXu`
 - `https://github.com/loongson/jdk`
