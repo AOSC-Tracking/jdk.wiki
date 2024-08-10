@@ -1,4 +1,14 @@
 ## 更新
+### Too Loooooong; Don't Read
+- `https://github.com/openjdk/jdk`
+- `https://github.com/openjdk/jdkXXu`
+- `https://github.com/loongson/jdk`
+- `https://github.com/loongson/jdkXXu`
+- `https://salsa.debian.org/openjdk-team/openjdk/tree/openjdk-XX`
+- `https://git.alpinelinux.org/aports/tree/community/openjdkXX`
+- `https://github.com/AOSC-Tracking/jdk/tree/aosc/XX/XXXX`
+
+### Too Short; Don't Read
 - 从上游拉取对应tag并创建对应分支`aosc/VER`
 - 拉取 [loongson/jdk](https://github.com/loongson/jdk) `loongarch-port` 分支中，下一个版本的合并提交的第一父提交并squash合并
 - 检查上一版本的patch来源并重新apply上游更新，检查是否仍需要，对于 `FROM AOSC` 的 patch，手动进行 cherry-pick
