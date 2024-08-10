@@ -19,7 +19,7 @@
   git merge-base FETCH_HEAD HEAD # 查找合并点
   git log FETCH_HEAD --merges | grep -C20 86f9b3f52a06 # 查找合并提交
   git merge 47b2742151965bfe073fba5fc22d2ae7a708a1dd --squash # 挤压合并
-  git commit -m "FROM LOONGSON: loongarch port" # 检查后提交
+  # 检查后提交，消息为 "FROM LOONGSON: loongarch port"，请保留自动生成的 squash merge 消息
   ```
   对于LTS版本，直接在loongson对应的LTS仓库中寻找合并提交并挤压合并。
 - 检查上一版本的patch来源并重新apply上游更新，检查是否仍需要，对于 `FROM AOSC` 的 patch，手动进行 cherry-pick
