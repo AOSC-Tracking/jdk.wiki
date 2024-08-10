@@ -22,7 +22,10 @@
   # 检查后提交，消息为 "FROM LOONGSON: loongarch port"，请保留自动生成的 squash merge 消息
   ```
   对于LTS版本，直接在loongson对应的LTS仓库中寻找合并提交并挤压合并。
-- 检查上一版本的patch来源并重新apply上游更新，检查是否仍需要，对于 `FROM AOSC` 的 patch，手动进行 cherry-pick
+- 检查上一版本的patch来源并重新apply上游更新，检查是否仍需要。
+  对于 `FROM AOSC` 的 patch，请手动判断是否需要并进行 cherry-pick
 - 检查 Debian 中是否有需要的patch（`https://salsa.debian.org/openjdk-team/openjdk/tree/openjdk-XX`）
+  请在patch前添加 `FROM DEBIAN: ` 前缀并在消息中使用 `Link: ` tag 标记来源。
 - 对于LTS版本，可查看 Alpine 的 patches （`https://git.alpinelinux.org/aports/tree/community/openjdkXX`）
-- 记得更新 default branch
+  请在patch前添加 `FROM ALPINE: ` 前缀并在消息中使用 `Link: ` tag 标记来源。
+- 更新 default branch
