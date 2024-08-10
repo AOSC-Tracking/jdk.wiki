@@ -20,6 +20,7 @@
   git log FETCH_HEAD --merges | grep -C20 86f9b3f52a06 # 查找合并提交
   git merge 47b2742151965bfe073fba5fc22d2ae7a708a1dd --squash # 挤压合并
   # 检查后提交，消息为 "FROM LOONGSON: loongarch port"，请保留自动生成的 squash merge 消息
+  # 可通过 git log FETCH_HEAD --first-parent | grep -C150 47b2742 查找合并前后提交，一般会包括一些修复
   ```
   对于LTS版本，直接在loongson对应的LTS仓库中寻找合并提交并挤压合并。
 - 检查上一版本的patch来源并重新apply上游更新，检查是否仍需要。
