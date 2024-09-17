@@ -18,7 +18,6 @@
   git fetch git@github.com:loongson/jdk.git loongarch-port # 拉取移植上游
   git merge-base FETCH_HEAD HEAD # 查找合并点
   git log FETCH_HEAD --merges | grep -C20 86f9b3f52a06 # 查找合并提交
-  # 找合并提交前后的提交，找到下一次合并的前一次提交（一般下一次合并就是下一个JDK版本了）
   git merge 47b2742151965bfe073fba5fc22d2ae7a708a1dd --squash # 挤压合并
   # 检查后提交，消息为 "FROM LOONGSON: loongarch port"，请保留自动生成的 squash merge 消息
   git log FETCH_HEAD --first-parent | grep -C150 47b2742 # 查找合并前后提交，一般会包括一些修复
