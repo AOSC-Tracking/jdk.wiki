@@ -28,7 +28,7 @@
 - 检查 Debian 中是否有需要的patch（`https://salsa.debian.org/openjdk-team/openjdk/tree/openjdk-XX`）
   请在patch前添加 `FROM DEBIAN: ` 前缀并在消息中使用 `Link: ` tag 标记来源。
 - 在 JDK BUG SYSTEM 翻找可能需要的patch（`https://bugs.openjdk.org/browse/JDK-8332724?jql=project%20%3D%20JDK%20AND%20statusCategory%20%3D%20Done%20AND%20affectedVersion%20~%2023%20AND%20type%20%3D%20Bug%20ORDER%20BY%20updated%20DESC`）
-  请在patch前添加 `FROM UPSTREAM: ` 前缀并在消息中使用 `Link: ` tag 标记来源。
+  请在patch前添加 `FROM UPSTREAM: ` 前缀，由于 OpenJDK 上游提交均有 JDK BUG SYSTEM 的编号，故无需 `Link: ` tag。
 - 对于LTS版本，可查看 Alpine 的 patches （`https://git.alpinelinux.org/aports/tree/community/openjdkXX`）
   请在patch前添加 `FROM ALPINE: ` 前缀并在消息中使用 `Link: ` tag 标记来源。
 - 更新 default branch
