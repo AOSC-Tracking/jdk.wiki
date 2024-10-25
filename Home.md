@@ -9,6 +9,7 @@
 - `https://github.com/AOSC-Tracking/jdk/tree/aosc/XX/XXXX`
 - default head
 - <https://wiki.openjdk.org/display/JDKUpdates>
+- <https://github.com/openjdk/riscv-port-jdk11u>
 
 ### Too Short; Don't Read
 - 从上游拉取对应tag并创建对应分支`aosc/VER`
