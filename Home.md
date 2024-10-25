@@ -33,6 +33,7 @@
 - 对于LTS版本，可查看 Alpine 的 patches （`https://git.alpinelinux.org/aports/tree/community/openjdkXX`）
   请在patch前添加 `FROM ALPINE: ` 前缀并在消息中使用 `Link: ` tag 标记来源。
 - 更新 default branch
+- 创建并推送 tag：`git tag aosc/XX/XX-ga/0 HEAD -fm 'openjdk-XX XX-ga-0'`
 
 ## 自举
 ### AOSC OS
